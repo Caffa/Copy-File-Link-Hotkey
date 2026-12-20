@@ -6,6 +6,11 @@
 set -eu
 cd "$(dirname "$0")"
 
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+[ "$BRANCH" = "master" ] || { echo "Must run on master (currently on $BRANCH)." >&2
+	exit 1
+}
+
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
 	echo "Tracked files have uncommitted changes; commit or stash them first." >&2
 	exit 1
@@ -21,9 +26,9 @@ VERSION=$(node -p "require('./package.json').version")
 
 git add package.json package-lock.json manifest.json versions.json
 git commit -m "Release version $VERSION, $LASTCOMMIT"
-git tag "$VERSION"
 git push origin master
-git push origin "$VERSION"
+git tag "$VERSION"
+git push --atomic origin master "$VERSION"
 
 echo "Pushed master and tag $VERSION."
 echo "Watch:    gh run list -R Caffa/Copy-File-Link-Hotkey --workflow release.yml --limit 1"
