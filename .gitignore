@@ -20,3 +20,7 @@ data.json
 
 # Exclude macOS Finder (System Explorer) View States
 .DS_Store
+
+# Local release staging / archives — release assets are built and uploaded by GitHub Actions
+copy-file-link-hotkey/
+*.zip
