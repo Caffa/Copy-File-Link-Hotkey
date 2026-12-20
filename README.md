@@ -34,6 +34,11 @@ This plugin allows you to instantly grab the `[[WikiLink]]` of your current acti
 2. Place `main.js`, `manifest.json`, and `styles.css` (if applicable) inside.
 3. Reload Obsidian and enable the plugin in **Community Plugins**.
 
+## Security & privacy
+
+* The plugin's only action is writing the current file's link to your system clipboard when you run the command. It never reads the clipboard, makes no network requests, and collects no data.
+* Release assets (`main.js`, `manifest.json`, `styles.css`) are built by [GitHub Actions](.github/workflows/release.yml) from the tagged commit and published with build-provenance attestations. Verify with `gh attestation verify main.js --repo Caffa/Copy-File-Link-Hotkey`.
+
 ## Similar Functionality
 - Similar plugins are: [Copy Block Link](https://github.com/mgmeyers/obsidian-copy-block-link)
 
