@@ -2,6 +2,10 @@ import { readFileSync, writeFileSync } from "fs";
 
 const targetVersion = process.env.npm_package_version;
 
+if (!targetVersion) {
+    throw new Error("version-bump.mjs must run via the npm `version` script (missing npm_package_version)");
+}
+
 // read minAppVersion from manifest.json and bump version to target version
 const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const { minAppVersion } = manifest;
